@@ -1,7 +1,3 @@
-from functools import reduce
-
-
-l  = [1,2,3,4,5]
-
-ans = reduce(lambda x,y : x+y,l,100)
-print(ans)
+fruits = ['apple', 'pear', 'apricot', 'cherry', 'peach']
+for n in range(5):
+    print(n, fruits[n])
