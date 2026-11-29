@@ -1,15 +1,11 @@
-import mysql.connector
+from db import getconnection;
 
-db = mysql.connector.connect(
-    user="root",
-    port=3308,
-    password="",
-    database="python"
-)
-cur = db.cursor()
-q="INSERT INTO student(name,city) VALUES ('Rohan','Ahmedabad')"
+conn = getconnection()
+cur = conn.cursor()
+
+q="INSERT INTO student(name,city) VALUES ('Mayank','Ahmedabad')"
 cur.execute(q)
-db.commit()
+conn.commit()
 print("Data insert Successfully")
-db.close()
+conn.close()
 cur.close()
