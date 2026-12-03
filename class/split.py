@@ -5,4 +5,5 @@ text = "apple,orange;banana grape"
 result = re.split(r'[,;\s]', text)
 # result  = text.split()
 print(result)
+print("")
 # Output: ['apple', 'orange', 'banana', 'grape']
