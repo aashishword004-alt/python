@@ -1,17 +1,20 @@
 # Create a registr from for student feild name , age , class and city age in 15 to 25 with expression
 
-from  database.db import getconnection
+import mysql.connector
 import tkinter as tk
 from tkinter import messagebox
 root = tk.Tk()
 
-db = getconnection()
+db = mysql.connector.connect(
+    user='root',
+    password='',
+    port=3308,
+    database='python'
+)
 cur = db.cursor()
 
 
-
 def Submit():
-    save_info = {}
     nam = name.get()
     get_class = sel_class.get()
     get_city = select_option.get()
@@ -19,28 +22,29 @@ def Submit():
     try:
         age_value = int(age_entry.get())
         if 10 <= age_value <= 25:
-           
-         if nam and age_value and get_class and get_city:
-            if get_class == 'Select Class' or get_city == 'Select City':
-                messagebox.showinfo("info" , 'Select right city or class')
+
+            if nam and age_value and get_class and get_city:
+                if get_class == 'Select Class' or get_city == 'Select City':
+                    messagebox.showinfo("info", 'Select right city or class')
+                else:
+                    query = 'INSERT INTO student_re VALUES(%s,%s,%s,%s)'
+
+
+                    Values = (nam, age_value, get_class,get_city)
+                    cur.execute(query, Values)
+                    db.close()
+                    cur.close()
+                    messagebox.showinfo('info',"Student register successfully")
+
             else:
-                #save_info[nam] = {'age': age_value,'class': get_class, 'city': get_city}
-                query = ''
-                cur.execute()
-                db.close()
-                cur.close()
-                lbl = tk.Label(root, text=save_info)
-                lbl.grid(row=7, column=7)
-         else:
                 messagebox.showinfo("info", "Input Is Missing")
-        
+
         else:
-                    messagebox.showinfo("info", "Age Must Be in 10 To 25")
-               
+            messagebox.showinfo("info", "Age Must Be in 10 To 25")
+
     except ValueError:
         messagebox.showerror("Error", "Please Enter the Right Age")
 
-   
 
 lbl = tk.Label(root, text="Student Register Form")
 lbl.grid(row=0, column=8)
@@ -70,6 +74,11 @@ select_option.set("Select City")
 
 drop = tk.OptionMenu(root, select_option, *option)
 drop.grid(row=5, column=0)
+
+li = tk.Listbox(root)
+li.grid(row=5,column=0)
+li.insert(1,"A")
+
 
 btn = tk.Button(root, text="Submit", command=Submit)
 btn.grid(row=6, column=4)
