@@ -52,11 +52,13 @@ age_var = tk.IntVar()
 age = tk.Spinbox(from_= 7 , to_=25 , textvariable=age_var)
 age.grid(row=1,column=1)
 
+class_con = {1 :"A" , 2: "B" , 3 : "C"}
 lb = tk.Label(text="Choose Class")
 li = tk.Listbox()
 li.grid(row=2,column=0)
-li.insert(0, "A")
-li.insert(1, "B")
+for k,v in class_con.items():
+ li.insert(k,v)
+
 
 option = ['surat','ahmedabad','vadodara','gadhinager']
 select = tk.StringVar(value=option[0])
