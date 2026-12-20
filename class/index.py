@@ -1,3 +1,2 @@
-fruits = ['apple', 'pear', 'apricot', 'cherry', 'peach']
-for n in range(5):
-    print(n, fruits[n])
+d = {1:"ashish",2:"mohan"}
+print(d)
