@@ -1,4 +1,1 @@
-by = "You are"
-az = "doing a great "
-io = "job"
-qy = "keep it up!"
+print(2100%100)
